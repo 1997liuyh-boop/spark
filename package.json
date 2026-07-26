@@ -1,18 +1,19 @@
 {
   "name": "spark",
   "version": "1.0.0",
-  "description": "",
+  "description": "Spark - AI Agent CLI with LangChain + Anthropic, powered by LangGraph memory",
+  "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "spark": "dist/cli.js"
+    "spark": "dist/agent/cli.js"
   },
   "scripts": {
     "build": "tsc",
-    "dev": "tsx src/cli.ts",
-    "test": "jest",
-    "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage",
+    "dev": "tsx src/agent/cli.ts",
+    "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest",
+    "test:watch": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --watch",
+    "test:coverage": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --coverage",
     "lint": "tsc --noEmit"
   },
   "keywords": [
@@ -26,6 +27,7 @@
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/node": "^25.9.3",
+    "cross-env": "^10.1.0",
     "jest": "^30.4.2",
     "ts-jest": "^29.4.11",
     "tsx": "^4.22.4",
@@ -36,6 +38,8 @@
     "@langchain/core": "^1.1.49",
     "@langchain/langgraph-checkpoint": "^1.1.1",
     "@langchain/openai": "^1.4.7",
+    "@langchain/tavily": "^1.2.0",
+    "commander": "^15.0.0",
     "dotenv": "^17.4.2",
     "langchain": "^1.4.5",
     "zod": "^4.4.3"
